@@ -151,6 +151,21 @@ def apply_custom_css():
         .stTabs [data-baseweb="tab-highlight"] {
             background-color: var(--bess-accent);
         }
+        /* 탭 글자 꺾임 방지(전 폭 공통) — 아래 카드용 줄바꿈 강제 규칙이 탭 글자까지
+           '개/요'처럼 두 줄로 꺾는다. 탭은 한 줄로 두고 넘치면 가로로 민다. */
+        .stApp .stTabs [data-baseweb="tab-list"] {
+            overflow-x: auto;
+            flex-wrap: nowrap;
+            scrollbar-width: thin;
+        }
+        .stApp .stTabs [data-baseweb="tab-list"] button {
+            flex: 0 0 auto;
+            white-space: nowrap !important;
+        }
+        .stApp .stTabs [data-baseweb="tab-list"] button * {
+            white-space: nowrap !important;
+            word-break: keep-all !important;
+        }
 
         /* 스크롤바 — 얇은 다크 */
         ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -197,6 +212,8 @@ def apply_custom_css():
         h2 { font-size: 2.0rem !important; color: var(--bess-accent) !important; font-weight: 700; letter-spacing: -0.01em; }
         h3 { font-size: 1.6rem !important; color: var(--bess-accent) !important; font-weight: 700; }
         h4 { font-size: 1.3rem !important; color: var(--bess-accent) !important; font-weight: 600; }
+        /* 긴 제목은 잘리지 않고 어절 단위로 줄바꿈 */
+        h1, h2, h3, h4 { overflow-wrap: break-word; word-break: keep-all; }
 
         /* Dataframes & Metrics — 카드형 메트릭 */
         [data-testid="stMetric"] {
@@ -205,6 +222,8 @@ def apply_custom_css():
             border-radius: var(--bess-radius);
             padding: 12px 16px;
             transition: border-color 0.15s ease, transform 0.15s ease;
+            /* 카드 폭 기준(cqi)으로 값 글자 크기를 정하기 위한 컨테이너 선언 */
+            container-type: inline-size;
         }
         [data-testid="stMetric"]:hover {
             border-color: var(--bess-accent);
@@ -212,9 +231,20 @@ def apply_custom_css():
         }
         [data-testid="stMetricValue"] {
             color: var(--bess-ok);
-            font-size: 2.0rem !important;
+            /* 고정 2rem 은 좁은 카드에서 '1,33…'처럼 말줄임된다 — 카드 폭에 맞춰 줄인다 */
+            font-size: clamp(1.05rem, 16cqi, 2.0rem) !important;
+            line-height: 1.25 !important;
             font-weight: 700;
             font-variant-numeric: tabular-nums;
+        }
+        /* 그래도 넘치는 긴 글자 값('액랭식 (85% 흡열)')은 말줄임 대신 어절 단위 줄바꿈 */
+        [data-testid="stMetricValue"],
+        [data-testid="stMetricValue"] > div {
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+            overflow-wrap: break-word;
+            word-break: keep-all;
         }
         [data-testid="stMetricLabel"] {
             color: var(--bess-muted);
