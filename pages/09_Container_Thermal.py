@@ -571,7 +571,7 @@ def run_container_thermal_module():
 
         if is_liquid:
             st.success(
-                f"💧 **액랭식 / 냉매 순환 냉각 가동:** 랙별 알루미늄 콜드플레이트(Cold Plate)가 셀 발열의 **85% ({bat_kw*0.85:.1f} kW)**를 "
+                f"💧 **액랭식 / 냉매 순환 냉각 가동:** 랙별 알루미늄 콜드플레이트(Cold Plate)가 셀 발열의 **85%** ({bat_kw*0.85:.1f} kW)를 "
                 f"즉시 칠러 루프로 배출하여, 셀 간 최대 편차가 **ΔT {cell_dt:.1f} °C**로 정밀 제어됩니다. (공랭 대비 셀 수명 25% 향상)" if not is_en else
                 f"💧 **Liquid Cold Plate Cooling:** 85% of heat ({bat_kw*0.85:.1f} kW) absorbed by cold plates; "
                 f"cell-to-cell delta maintained at ΔT {cell_dt:.1f} °C."
